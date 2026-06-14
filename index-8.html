@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanks for voting</title>
+<style>
+  :root {
+    --ink: #1f2a37;
+    --soft: #5b6776;
+    --paper: #f7f4ee;
+    --card: #ffffff;
+    --line: #e7e1d6;
+    --accent: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    background: var(--paper);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    max-width: 480px;
+    width: 100%;
+    padding: 48px 36px 40px;
+    text-align: center;
+    box-shadow: 0 20px 50px -28px rgba(31, 42, 55, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  .bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--accent);
+    transition: background 0.3s ease;
+  }
+  .mark {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 30px;
+    line-height: 1;
+    transition: background 0.3s ease;
+  }
+  .eyebrow {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 12px;
+    color: var(--soft);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  p.lead {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--soft);
+    margin: 16px auto 0;
+    max-width: 360px;
+  }
+  .divider {
+    width: 40px; height: 1px;
+    background: var(--line);
+    margin: 28px auto;
+  }
+  .foot {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    color: var(--soft);
+    letter-spacing: 0.02em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <span class="bar" id="bar"></span>
+    <div class="mark" id="mark">&#10003;</div>
+    <p class="eyebrow">Your vote is in</p>
+    <h1 id="headline">Thanks for voting!</h1>
+    <p class="lead" id="message">
+      Your response has been recorded. We're tallying everyone's choices and will share the result soon.
+    </p>
+    <div class="divider"></div>
+    <p class="foot">Holy Trinity Bukit Bintang &middot; See you there</p>
+  </main>
+
+<script>
+  // Each ?vote= value maps to its headline, message, and accent colour.
+  var options = {
+    saturday: {
+      headline: "Great choice!",
+      message: "Saturday is the highest voted option rn!",
+      color: "#2563eb"
+    },
+    sunday: {
+      headline: "Thanks for voting!",
+      message: "Sunday isn't a very popular choice.",
+      color: "#d97706"
+    },
+    either: {
+      headline: "Thanks for voting!",
+      message: "We appreciate your flexibility!",
+      color: "#16a34a"
+    }
+  };
+
+  var params = new URLSearchParams(window.location.search);
+  var vote = (params.get("vote") || "").toLowerCase();
+  var picked = options[vote];
+
+  if (picked) {
+    document.documentElement.style.setProperty("--accent", picked.color);
+    document.getElementById("headline").textContent = picked.headline;
+    document.getElementById("message").textContent = picked.message;
+  }
+  // No/unknown tag keeps the friendly generic default.
+</script>
+</body>
+</html>
